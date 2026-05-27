@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protect Your Family: Test Your Home for Radon — Mood Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,500;0,8..60,700;0,8..60,800;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #284965;
+    --ice: #c4dee2;
+    --teal: #72adb7;
+    --teal-deep: #4a8a94;
+    --warm-white: #f8f6f2;
+    --sand: #f0ebe2;
+    --slate: #3e4f5e;
+    --warm-brown: #8b6f52;
+    --amber: #d4923a;
+    --rust: #c47a3a;
+    --charcoal: #1e2d3a;
+    --soft-green: #7dba8a;
+    --autumn-red: #c25a3c;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--charcoal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: 'Source Serif 4', serif; }
+
+  .slide {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── NAV ─── */
+  .nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-dot:hover, .nav-dot.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    transform: scale(1.4);
+    box-shadow: 0 0 12px rgba(212,146,58,0.5);
+  }
+
+  .slide-counter {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    background: rgba(30,45,58,0.7);
+    backdrop-filter: blur(10px);
+    padding: 8px 22px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up.d1 { transition-delay: 0.1s; }
+  .fade-up.d2 { transition-delay: 0.2s; }
+  .fade-up.d3 { transition-delay: 0.3s; }
+  .fade-up.d4 { transition-delay: 0.4s; }
+  .fade-up.d5 { transition-delay: 0.5s; }
+  .fade-up.d6 { transition-delay: 0.6s; }
+
+  .section-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+
+  .section-tag--light {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .section-tag--navy {
+    background: rgba(40,73,101,0.1);
+    color: var(--navy);
+  }
+
+  /* ════════════════════════════════════════════
+     COVER
+     ════════════════════════════════════════════ */
+  .slide--cover {
+    background: linear-gradient(160deg, #1a3548 0%, #284965 45%, #3a6580 100%);
+    padding: 60px;
+  }
+
+  .cover-waves {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 30% 90%, rgba(212,146,58,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 10%, rgba(114,173,183,0.06) 0%, transparent 50%);
+  }
+
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image:
+      repeating-linear-gradient(
+        -30deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.5) 60px,
+        rgba(255,255,255,0.5) 61px
+      );
+  }
+
+  .slide--cover .slide-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 1320px;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ice);
+    margin-bottom: 48px;
+  }
+
+  .cover-badge svg { opacity: 0.7; }
+
+  .cover-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--amber);
+    margin: 0 auto 36px;
+    border-radius: 3px;
+  }
+
+  .cover-project {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-size: clamp(40px, 5.5vw, 76px);
+    font-weight: 800;
+    color: var(--warm-white);
+    line-height: 1.08;
+    margin-bottom: 20px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ice);
+  }
+
+  .cover-subtitle {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 12px;
+  }
+
+  .cover-format {
+    display: inline-flex;
+    gap: 24px;
+    margin-top: 48px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .cover-format span { font-weight: 500; color: rgba(255,255,255,0.55); }
+
+  .cover-meta {
+    margin-top: 20px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .cover-meta span { font-weight: 500; color: rgba(255,255,255,0.55); }
+
+  /* ════════════════════════════════════════════
+     BRIEF
+     ════════════════════════════════════════════ */
+  .slide--brief {
+    background: var(--warm-white);
+    padding: 60px;
+  }
+
+  .brief-inner {
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .brief-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .brief-header h2 {
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .brief-header h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--teal-deep);
+  }
+
+  .brief-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .brief-card {
+    padding: 32px 28px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(40,73,101,0.06);
+    border-top: 3px solid var(--teal);
+  }
+
+  .brief-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .brief-card-icon--teal { background: rgba(114,173,183,0.15); }
+  .brief-card-icon--amber { background: rgba(212,146,58,0.15); }
+  .brief-card-icon--green { background: rgba(125,186,138,0.15); }
+
+  .brief-card h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .brief-card p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--slate);
+  }
+
+  /* ════════════════════════════════════════════
+     CHARACTER DESIGN
+     ════════════════════════════════════════════ */
+  .slide--characters {
+    background: linear-gradient(160deg, #e9f2f4, #f0f5f0);
+    padding: 60px;
+  }
+
+  .char-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+    max-width: 1320px;
+  }
+
+  .char-image {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: 0 32px 80px rgba(40,73,101,0.1);
+  }
+
+  .char-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .char-right h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .char-right h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--teal-deep);
+  }
+
+  .char-description {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--slate);
+  }
+
+  .char-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .char-trait {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    box-shadow: 0 2px 12px rgba(40,73,101,0.06);
+  }
+
+  .char-trait::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  /* ════════════════════════════════════════════
+     IMAGE SLIDES
+     ════════════════════════════════════════════ */
+  .slide--image {
+    background: var(--charcoal);
+    padding: 0;
+  }
+
+  .slide--image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide--image.visible img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* ════════════════════════════════════════════
+     COLOR PALETTE
+     ════════════════════════════════════════════ */
+  .slide--colors {
+    background: linear-gradient(170deg, #f5f0e8, #ffffff);
+    padding: 60px;
+  }
+
+  .colors-inner {
+    width: 100%;
+    max-width: 1320px;
+  }
+
+  .colors-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .colors-header h2 {
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .palette-card {
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .palette-card:hover { transform: translateY(-6px); }
+  .palette-swatch { height: 160px; }
+  .palette-info { padding: 22px 24px; }
+
+  .palette-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .palette-hex {
+    font-size: 13px;
+    color: #a09890;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .palette-secondary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .palette-chip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .palette-chip-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .palette-chip-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  .palette-chip-hex {
+    font-size: 11px;
+    color: #a09890;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" data-slide="0"></div>
+  <div class="nav-dot" data-slide="1"></div>
+  <div class="nav-dot" data-slide="2"></div>
+  <div class="nav-dot" data-slide="3"></div>
+  <div class="nav-dot" data-slide="4"></div>
+</nav>
+
+<div class="slide-counter" id="slideCounter">01 / 05</div>
+
+
+<!-- 1 — COVER -->
+<section class="slide slide--cover" id="slide-0">
+  <div class="cover-waves"></div>
+  <div class="cover-pattern"></div>
+  <div class="slide-inner">
+    <div class="cover-badge fade-up">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/></svg>
+      Maine Public Health
+    </div>
+    <div class="cover-divider fade-up d1"></div>
+    <div class="cover-project fade-up d2">Project Moodboard</div>
+    <h1 class="cover-title fade-up d3">Protect Your Family<br><em>Test Your Home for Radon</em></h1>
+    <p class="cover-subtitle fade-up d4">Animated PSA for Maine Residents</p>
+    <div class="cover-format fade-up d5">
+      <div>Format <span>Animated PSA</span></div>
+      <div>Length <span>Under 2 Minutes</span></div>
+      <div>Audience <span>Maine Residents</span></div>
+    </div>
+    <div class="cover-meta fade-up d6">
+      <div>Client <span>JSI</span></div>
+      <div>Date <span>May 2026</span></div>
+      <div>Phase <span>Creative Direction</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 2 — BRIEF -->
+<section class="slide slide--brief" id="slide-1">
+  <div class="brief-inner">
+    <div class="brief-header">
+      <span class="section-tag section-tag--navy fade-up">Project Brief</span>
+      <h2 class="fade-up d1">Keep your home safe<br><em>from radon</em></h2>
+    </div>
+    <div class="brief-grid">
+      <div class="brief-card fade-up d2">
+        <div class="brief-card-icon brief-card-icon--teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#72adb7" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+        </div>
+        <h3>Goal</h3>
+        <p>Inform Maine residents on how to plan, prepare, and perform a simple home test for radon to keep their family healthy and safe.</p>
+      </div>
+      <div class="brief-card fade-up d3">
+        <div class="brief-card-icon brief-card-icon--amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4923a" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Audience</h3>
+        <p>Maine residents, homeowners, and renters looking to understand radon risks and how to test their homes effectively.</p>
+      </div>
+      <div class="brief-card fade-up d4">
+        <div class="brief-card-icon brief-card-icon--green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7dba8a" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Objectives</h3>
+        <p>Help viewers understand why to test, how to get a kit, where to place it, Maine rental law requirements, and where to find more info.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3 — CHARACTER DESIGN -->
+<section class="slide slide--characters" id="slide-2">
+  <div class="char-layout">
+    <div class="fade-up">
+      <img class="char-image" src="assets/character-set.png" alt="Character designs">
+    </div>
+    <div class="char-right">
+      <span class="section-tag section-tag--navy fade-up">Character Design</span>
+      <h2 class="fade-up d1">Diverse, relatable<br><em>&amp; trustworthy</em></h2>
+      <p class="char-description fade-up d2">
+        Friendly illustrated characters representing a range of Maine residents.
+        Clean, professional style designed to build trust and communicate public health information clearly.
+      </p>
+      <div class="char-traits fade-up d3">
+        <span class="char-trait">Warm illustration</span>
+        <span class="char-trait">Community-focused</span>
+        <span class="char-trait">Inclusive design</span>
+        <span class="char-trait">Professional tone</span>
+        <span class="char-trait">Approachable feel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 4 — STYLE FRAME -->
+<section class="slide slide--image" id="slide-3">
+  <img src="assets/style.png" alt="Autumn Maine home scene with characters">
+</section>
+
+
+<!-- 5 — COLOR PALETTE -->
+<section class="slide slide--colors" id="slide-4">
+  <div class="colors-inner">
+    <div class="colors-header">
+      <span class="section-tag section-tag--navy fade-up">Visual Identity</span>
+      <h2 class="fade-up d1">Color Palette</h2>
+    </div>
+    <div class="palette-grid">
+      <div class="palette-card fade-up d1">
+        <div class="palette-swatch" style="background:#284965;"></div>
+        <div class="palette-info"><div class="palette-name">Deep Navy</div><div class="palette-hex">#284965</div></div>
+      </div>
+      <div class="palette-card fade-up d2">
+        <div class="palette-swatch" style="background:#c4dee2;"></div>
+        <div class="palette-info"><div class="palette-name">Ice Blue</div><div class="palette-hex">#C4DEE2</div></div>
+      </div>
+      <div class="palette-card fade-up d3">
+        <div class="palette-swatch" style="background:#72adb7;"></div>
+        <div class="palette-info"><div class="palette-name">Ocean Teal</div><div class="palette-hex">#72ADB7</div></div>
+      </div>
+    </div>
+    <div class="palette-secondary fade-up d4">
+      <div class="palette-chip">
+        <div class="palette-chip-dot" style="background:#d4923a;"></div>
+        <div><div class="palette-chip-text">Autumn Amber</div><div class="palette-chip-hex">#D4923A</div></div>
+      </div>
+      <div class="palette-chip">
+        <div class="palette-chip-dot" style="background:#7dba8a;"></div>
+        <div><div class="palette-chip-text">Soft Green</div><div class="palette-chip-hex">#7DBA8A</div></div>
+      </div>
+      <div class="palette-chip">
+        <div class="palette-chip-dot" style="background:#c25a3c;"></div>
+        <div><div class="palette-chip-text">Autumn Red</div><div class="palette-chip-hex">#C25A3C</div></div>
+      </div>
+      <div class="palette-chip">
+        <div class="palette-chip-dot" style="background:#f0ebe2;"></div>
+        <div><div class="palette-chip-text">Sand</div><div class="palette-chip-hex">#F0EBE2</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.nav-dot');
+  const counter = document.getElementById('slideCounter');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = [...slides].indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        entry.target.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+        if (entry.target.classList.contains('slide--image')) {
+          entry.target.classList.add('visible');
+        }
+      }
+    });
+  }, { threshold: 0.35 });
+
+  slides.forEach(s => observer.observe(s));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.slide);
+      slides[idx].scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
